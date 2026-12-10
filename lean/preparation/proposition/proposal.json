@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X$ be a nonempty set of even natural numbers at least $4$",
+      "id": "even-set",
+      "lean_fragment": "∀ X Y : Set ℕ, X.Nonempty → (∀ x ∈ X, Even x ∧ 4 ≤ x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and write $\\min X=2c$.",
+      "id": "least-even-cut",
+      "lean_fragment": "∀ c : ℕ, 2 * c = sInf X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Y$ be empty or a nonempty set of odd natural numbers at least $5$.",
+      "id": "optional-odd-set",
+      "lean_fragment": "(Y = ∅ ∨ (Y.Nonempty ∧ ∀ y ∈ Y, Odd y ∧ 5 ≤ y)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the Family A cut-set $C=\\{1,3\\}\\cup X\\cup Y$, the conjecture asserts that each positive pile size $n$ satisfies",
+      "id": "family-and-pile-domain",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n      cutFamilyATargetG ({1, 3} ∪ X ∪ Y) n =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the partition game **cut**, each move selects a pile of size $n$ and replaces it with $d+1$ nonempty piles of sizes $h_0,\\ldots,h_d$ summing to $n$, for some $d$ in the cut-set $C$ of positive integers.",
+      "id": "legal-split",
+      "lean_fragment": "∃ d ∈ C, ∃ o : Fin (d + 1) → ℕ, (∀ i, 1 ≤ o i) ∧ ∑ i, o i = n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under normal play, the last player to make a legal move wins. The nim-value $G_C(n)$ of a single pile is the least nonnegative integer missing from the set of legal option values $G_C(h_0)\\oplus\\cdots\\oplus G_C(h_d)$, where $\\oplus$ is bitwise xor.",
+      "id": "nim-recursion",
+      "lean_fragment": "noncomputable def cutFamilyATargetMex (S : Set ℕ) : ℕ :=\n  sInf Sᶜ\n\n/-- The nim-value of a single pile in normal-play CUT with cut-set `C`. -/\nnoncomputable def cutFamilyATargetG (C : Set ℕ) (n : ℕ) : ℕ :=\n  cutFamilyATargetMex\n    {g | ∃ d ∈ C, ∃ o : Fin (d + 1) → ℕ, (∀ i, 1 ≤ o i) ∧ ∑ i, o i = n ∧\n      g = (List.ofFn fun i => if o i < n then cutFamilyATargetG C (o i)\n        else 0).foldr (· ^^^ ·) 0}\ntermination_by n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$G_C(n)=2\\left\\lfloor\\frac{n-1}{2c}\\right\\rfloor+((n-1)\\bmod 2).$$\n\nStarting at $n=1$, this is the sequence $(0,1)^c(+2)$. The pair $(0,1)$ repeats $c$ times in the first block, and each later block adds $2$ to each entry of the preceding block.",
+      "id": "full-sequence",
+      "lean_fragment": "cutFamilyATargetG ({1, 3} ∪ X ∪ Y) n =\n        2 * ((n - 1) / (2 * c)) + (n - 1) % 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-609bd6b15fdea6d5e900d9f7e5bfb39ce9487549",
+  "reading": {
+    "en": {
+      "contribution": "The target states the complete sequence as a pointwise equality for all positive sizes and both Family A alternatives. It formalizes the legal-option recursion and the exact least-even-cut parameter.",
+      "credit": "Paul Ellis and Thotsaporn Aek Thanatipanonda proposed Conjecture 1 in arXiv:2203.02457v1, Section 7 (2022). Dailly, Duchêne, Larsson and Paris receive credit for the case with cuts 1, 3 and 2c in Partition Games, Proposition 8. The full formal solution is cited at the pinned Trureturing declaration.",
+      "motivation": "The complete nim-sequence determines normal-play outcomes for single piles and, through xor, for finite combinations of piles. Section 7 singles out Family A as a still unresolved class.",
+      "statement": "Let $X$ be a nonempty set of even natural numbers at least $4$, and write $\\min X=2c$. Let $Y$ be empty or a nonempty set of odd natural numbers at least $5$. For the Family A cut-set $C=\\{1,3\\}\\cup X\\cup Y$, the conjecture asserts that each positive pile size $n$ satisfies\n\n$$G_C(n)=2\\left\\lfloor\\frac{n-1}{2c}\\right\\rfloor+((n-1)\\bmod 2).$$\n\nStarting at $n=1$, this is the sequence $(0,1)^c(+2)$. The pair $(0,1)$ repeats $c$ times in the first block, and each later block adds $2$ to each entry of the preceding block.",
+      "title": "Ellis–Thanatipanonda Conjecture 1 on the nim-sequences of Family A cut games"
+    },
+    "zh": {
+      "contribution": "形式化目标保留 A 类的两种切集、任意集合量词及全部正整数堆大小，精确刻画最小偶数切割数和合法分堆选项的递归尼姆值。",
+      "credit": "原猜想由 Paul Ellis 与 Thotsaporn Aek Thanatipanonda 在 2022 年论文 arXiv:2203.02457v1 第 7 节提出。切集为 1、3 和 2c 的特例归于 Dailly、Duchêne、Larsson 与 Paris 的《Partition Games》命题 8。完整形式化解答见 Trureturing 固定声明。",
+      "motivation": "正常玩法下，单堆完整尼姆序列与按位异或共同确定有限多堆局面的尼姆值。原论文第 7 节将 A 类切集的完整序列列为开放猜想。",
+      "statement": "设 $X$ 为非空集合，其元素均为至少为 $4$ 的偶数，记 $\\min X=2c$。设 $Y$ 为空集，或为元素均为至少为 $5$ 的奇数的非空集合。猜想称，对 A 类切集 $C=\\{1,3\\}\\cup X\\cup Y$，每个正整数堆大小 $n$ 都满足\n\n$$G_C(n)=2\\left\\lfloor\\frac{n-1}{2c}\\right\\rfloor+((n-1)\\bmod 2).$$\n\n从 $n=1$ 开始，这就是序列 $(0,1)^c(+2)$。首段将二元组 $(0,1)$ 重复 $c$ 次，此后每一段的各项都在上一段的对应项上增加 $2$。",
+      "title": "Ellis–Thanatipanonda 关于 A 类 cut 游戏尼姆序列的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192204-475F-EllisThanatipanondaCutFamilyAConjecture1",
+  "review_scope": {
+    "boundary_cases": "X is nonempty, c≥2, Y may be empty, and the first pile has value zero. At the first block boundary n=2c gives one and n=2c+1 gives two.",
+    "correspondence": {
+      "conclusion": "For every admitted game and positive pile, the value is twice the floor of (n−1)/(2c) plus (n−1) modulo two, the complete sequence (0,1)^c(+2).",
+      "correspondence": "Both alternatives become union with Y, all legal partitions are represented by finite tuples, and the arithmetic formula agrees with the source block notation at every index.",
+      "definitions": "A legal split has d+1 positive parts summing to n for d in C. Natural bitwise xor gives the nim-sum, and the least missing value gives mex.",
+      "hypotheses": "X is nonempty and contains only even naturals at least four. Y is empty or consists of odd naturals at least five. The minimum of X is 2c and n is positive.",
+      "reviewer": "site-review-_N_CLMCxgrYwLXtQqLhbkmQm-2Zrkg_OHcpgZLL3T1Q",
+      "scope": "The complete original Family A Conjecture 1 is preserved and the positive proof direction applies to its whole domain. Other source families are distinct questions.",
+      "source_statement": "arXiv:2203.02457v1 §7 p.18, Family A Conjecture 1, archived lines 838–846, together with §1 Definitions 1–2 and §2 p.3 arithmetic-periodic notation."
+    },
+    "dependencies": "The target imports Mathlib and defines its own mex and G. The pinned upstream G and claim have corresponding definitions and binders. Solution.lean transports the recursion and invokes result. The Blueprint records the upstream result as machine-checked; newly proposed elaboration and proof CI are pending.",
+    "domains": "All sizes, cut counts, values and c are naturals. X and Y range over arbitrary natural sets. Every legal partition of positive n has finitely many positive parts.",
+    "nonvacuity": "X={4}, Y=∅ or {5}, c=2 and any positive n satisfy the conditions. Every admissible X has an even least element, guaranteeing c.",
+    "preparer": "site-publication-609bd6b15fdea6d5e900d9f7e5bfb39ce9487549",
+    "reviewer": "site-review-_N_CLMCxgrYwLXtQqLhbkmQm-2Zrkg_OHcpgZLL3T1Q",
+    "source_sha256": "df672e162325e29fcb5677a7ae7ff77f17658ce89235fbe44e864a64bc799375",
+    "target_digest": "e01ac115cf0ac9b222c55400846c134e1d3218e4a547872956ac6ae62f423221"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Ellis",
+      "Thotsaporn Aek Thanatipanonda"
+    ],
+    "locator": "arXiv:2203.02457v1, Section 7, p. 18, Family A, Conjecture 1.",
+    "path": "README.md",
+    "prior_credit": "Paul Ellis and Thotsaporn Aek Thanatipanonda pose Conjecture 1. They credit Dailly, Duchêne, Larsson, and Paris, Partition Games, Proposition 8, with the case C = {1, 3, 2c}. TrureTuring’s cited Lean theorem proves the full Family A conjecture.",
+    "revision": "609bd6b15fdea6d5e900d9f7e5bfb39ce9487549",
+    "sha256": "df672e162325e29fcb5677a7ae7ff77f17658ce89235fbe44e864a64bc799375"
+  },
+  "source_digest": "df672e162325e29fcb5677a7ae7ff77f17658ce89235fbe44e864a64bc799375",
+  "sources": {
+    "README.md": {
+      "sha256": "df672e162325e29fcb5677a7ae7ff77f17658ce89235fbe44e864a64bc799375"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The least natural number missing from the set of option values. -/\nnoncomputable def cutFamilyATargetMex (S : Set ℕ) : ℕ :=\n  sInf Sᶜ\n\n/-- The nim-value of a single pile in normal-play CUT with cut-set `C`. -/\nnoncomputable def cutFamilyATargetG (C : Set ℕ) (n : ℕ) : ℕ :=\n  cutFamilyATargetMex\n    {g | ∃ d ∈ C, ∃ o : Fin (d + 1) → ℕ, (∀ i, 1 ≤ o i) ∧ ∑ i, o i = n ∧\n      g = (List.ofFn fun i => if o i < n then cutFamilyATargetG C (o i)\n        else 0).foldr (· ^^^ ·) 0}\ntermination_by n\n\n/-- Ellis–Thanatipanonda, arXiv:2203.02457v1, §7, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ X Y : Set ℕ, X.Nonempty → (∀ x ∈ X, Even x ∧ 4 ≤ x) →\n    (Y = ∅ ∨ (Y.Nonempty ∧ ∀ y ∈ Y, Odd y ∧ 5 ≤ y)) →\n    ∀ c : ℕ, 2 * c = sInf X → ∀ n : ℕ, 1 ≤ n →\n      cutFamilyATargetG ({1, 3} ∪ X ∪ Y) n =\n        2 * ((n - 1) / (2 * c)) + (n - 1) % 2\n",
+    "state": "preparing",
+    "target_digest": "e01ac115cf0ac9b222c55400846c134e1d3218e4a547872956ac6ae62f423221"
+  },
+  "target_id": "proposition"
+}
