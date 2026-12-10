@@ -24,6 +24,30 @@
           "value": "该公式给出 A 类游戏中任意大小单堆的尼姆值，确定最初 $2c$ 项，并表明此后每一段的各项都在上一段的对应项上增加 $2$。"
         }
       },
+      "review": {
+        "boundary_cases": "X is nonempty, c≥2, Y may be empty, and the first pile has value zero. At the first block boundary n=2c gives one and n=2c+1 gives two.",
+        "correspondence": {
+          "conclusion": "For every admitted game and positive pile, the value is twice the floor of (n−1)/(2c) plus (n−1) modulo two, the complete sequence (0,1)^c(+2).",
+          "correspondence": "Both alternatives become union with Y, all legal partitions are represented by finite tuples, and the arithmetic formula agrees with the source block notation at every index.",
+          "definitions": "A legal split has d+1 positive parts summing to n for d in C. Natural bitwise xor gives the nim-sum, and the least missing value gives mex.",
+          "hypotheses": "X is nonempty and contains only even naturals at least four. Y is empty or consists of odd naturals at least five. The minimum of X is 2c and n is positive.",
+          "reviewer": "site-review-_N_CLMCxgrYwLXtQqLhbkmQm-2Zrkg_OHcpgZLL3T1Q",
+          "scope": "The complete original Family A Conjecture 1 is preserved and the positive proof direction applies to its whole domain. Other source families are distinct questions.",
+          "source_statement": "arXiv:2203.02457v1 §7 p.18, Family A Conjecture 1, archived lines 838–846, together with §1 Definitions 1–2 and §2 p.3 arithmetic-periodic notation."
+        },
+        "dependencies": "The target imports Mathlib and defines its own mex and G. The pinned upstream G and claim have corresponding definitions and binders. Solution.lean transports the recursion and invokes result. The Blueprint records the upstream result as machine-checked; newly proposed elaboration and proof CI are pending.",
+        "domains": "All sizes, cut counts, values and c are naturals. X and Y range over arbitrary natural sets. Every legal partition of positive n has finitely many positive parts.",
+        "evidence": {
+          "audit_sha256": "d3934bdb5439a67debf52007de1d19bc5b240263d350b3b85db9cc23c60acce8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "504d057a04834b11a06598517f0c7fe6786034f9065458dd0f0d104548997f82"
+        },
+        "nonvacuity": "X={4}, Y=∅ or {5}, c=2 and any positive n satisfy the conditions. Every admissible X has an even least element, guaranteeing c.",
+        "preparer": "site-publication-609bd6b15fdea6d5e900d9f7e5bfb39ce9487549",
+        "reviewer": "site-review-_N_CLMCxgrYwLXtQqLhbkmQm-2Zrkg_OHcpgZLL3T1Q",
+        "source_sha256": "df672e162325e29fcb5677a7ae7ff77f17658ce89235fbe44e864a64bc799375",
+        "target_digest": "e01ac115cf0ac9b222c55400846c134e1d3218e4a547872956ac6ae62f423221"
+      },
       "source": {
         "authors": [
           "Paul Ellis",
@@ -35,7 +59,7 @@
         "revision": "609bd6b15fdea6d5e900d9f7e5bfb39ce9487549",
         "sha256": "df672e162325e29fcb5677a7ae7ff77f17658ce89235fbe44e864a64bc799375"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e01ac115cf0ac9b222c55400846c134e1d3218e4a547872956ac6ae62f423221"
     }
   }
